@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenS - Generative Study | AI-Powered Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            font-size: 0.9rem;
+            display: block;
+            color: #666;
+            -webkit-text-fill-color: #666;
+            font-weight: normal;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .colab-button {
+            background: #f9ab00;
+            color: #333;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .colab-button:hover {
+            background: #ffbc20;
+        }
+        
+        /* Launch Section */
+        .launch-section {
+            background: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .launch-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .launch-card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .steps {
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        /* Features */
+        .features {
+            background: white;
+            padding: 80px 0;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        /* No Install Banner */
+        .no-install {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .no-install h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cta-button {
+                display: block;
+                margin: 10px auto;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">
+                GenS
+                <span>Generative Study</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#launch">Launch App</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Study Smarter with AI</h1>
+            <p>Upload PDFs, ask questions, generate flashcards.<br>
+            No installation. No setup. Just click and study.</p>
+            
+            <!-- MAIN CTA BUTTONS WITH YOUR COLAB LINK -->
+            <a href="https://colab.research.google.com/drive/1CuTTGKObxc71lqIExWUcBfHWKnTKM3ZR" target="_blank" class="cta-button colab-button">
+                <span>⚡</span> Launch GenS in Google Colab
+            </a>
+            <a href="#how-it-works" class="cta-button">Learn More</a>
+        </div>
+    </section>
+
+    <!-- No Install Banner -->
+    <section class="no-install">
+        <div class="container">
+            <h2>🚀 Zero Installation Required</h2>
+            <p>GenS runs entirely in your browser using Google Colab.<br>
+            No Python. No downloads. No setup. Works on any device.</p>
+        </div>
+    </section>
+
+    <!-- Launch Section -->
+    <section class="launch-section" id="launch">
+        <div class="container">
+            <div class="launch-card">
+                <h2>Start Studying in 3 Clicks</h2>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <strong>Click the Colab button</strong><br>
+                            Opens Google Colab in a new tab
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <strong>Sign in with Google</strong><br>
+                            (Or create a free account)
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <strong>Click "Run anyway" then play button ▶️</strong><br>
+                            Start using GenS immediately!
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="https://colab.research.google.com/drive/1CuTTGKObxc71lqIExWUcBfHWKnTKM3ZR" target="_blank" class="cta-button colab-button" style="font-size: 1.2rem; padding: 20px 50px;">
+                    <span>▶</span> Launch GenS Now
+                </a>
+                
+                <p style="margin-top: 20px; color: #666; font-size: 0.9rem;">
+                    💡 Tip: Bookmark the Colab page for quick access
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Why Students Love GenS</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>PDF Upload</h3>
+                    <p>Upload lecture notes, textbooks, or any PDF. Extract text automatically and start studying immediately.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Ask Questions</h3>
+                    <p>Chat with your study material. Ask anything and get accurate answers based on your documents.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Flashcards</h3>
+                    <p>Auto-generate flashcards from your content. Choose 3-15 cards based on your needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Detailed Summaries</h3>
+                    <p>Get brief overviews or comprehensive summaries with key concepts, terms, and relationships.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Works Anywhere</h3>
+                    <p>Use on your phone, tablet, or computer. All you need is a browser and internet.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Access</h3>
+                    <p>No waiting for downloads or installations. Click the link and start studying in seconds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="launch-section" id="how-it-works" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px;">How GenS Works</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number" style="background: #667eea;">1</div>
+                        <div>
+                            <strong>Upload Your Material</strong><br>
+                            PDF or text - GenS handles both
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number" style="background: #764ba2;">2</div>
+                        <div>
+                            <strong>AI Processes Your Content</strong><br>
+                            Summaries and flashcards generated automatically
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number" style="background: #f9ab00; color: #333;">3</div>
+                        <div>
+                            <strong>Study Your Way</strong><br>
+                            Review flashcards or ask questions in Q&A mode
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://colab.research.google.com/drive/1CuTTGKObxc71lqIExWUcBfHWKnTKM3ZR" target="_blank" class="cta-button colab-button" style="font-size: 1.1rem;">
+                        Try It Now - It's Free
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="features" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px;">Frequently Asked Questions</h2>
+            
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div style="background: white; padding: 25px; margin: 15px 0; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">Do I need to install Python?</h3>
+                    <p><strong>No!</strong> GenS runs on Google Colab, which is a free cloud service. Everything runs in your browser - no installation needed.</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; margin: 15px 0; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">Is it free?</h3>
+                    <p><strong>Yes!</strong> Google Colab is free for basic use. GenS uses the free tier of Google's AI models.</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; margin: 15px 0; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">Does it work on my phone?</h3>
+                    <p><strong>Yes!</strong> Open the Colab link in your phone's browser. You can upload PDFs from your Downloads folder.</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; margin: 15px 0; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                    <h3 style="color: #667eea; margin-bottom: 10px;">Is my data private?</h3>
+                    <p>Your files are processed in your own Colab session and aren't stored permanently. For sensitive materials, we recommend using the offline Python version.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3>GenS</h3>
+                <p>Generative Study - AI for South African Students</p>
+                <p style="margin-top: 10px; opacity: 0.7;">Built with ❤️ for students everywhere</p>
+            </div>
+            <div>
+                <a href="https://colab.research.google.com/drive/1CuTTGKObxc71lqIExWUcBfHWKnTKM3ZR" target="_blank" style="color: #f9ab00; text-decoration: none; font-weight: bold;">
+                    Launch App →
+                </a>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.7;">&copy; 2026 GenS. Free for all students.</p>
+    </footer>
+</body>
+</html>
